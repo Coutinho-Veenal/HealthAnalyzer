@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>HealthAnalyser</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+       body {
+    font-family: "Poppins", sans-serif;
+    background: url("/static/images/background.jpg") no-repeat center center fixed;
+    background-size: cover;
+    color: #333;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+        .container {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        
+        header {
+            background: linear-gradient(135deg, #4CAF50, #2E7D32);
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            font-weight: bold;
+        }
+
+        
+        .form-section {
+            width: 100%;
+            flex-grow: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .form-box {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 50%;
+            text-align: left;
+        }
+
+        select, input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+      
+        .btn-submit {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 20px;
+            width: 100%;
+        }
+
+        .btn-submit:hover {
+            background: #388E3C;
+        }
+
+      
+        .graph-section {
+            text-align: center;
+        }
+
+        .graph-section img {
+            max-width: 80%;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+      
+        footer {
+            text-align: center;
+            padding: 15px;
+            font-size: 1rem;
+            background: #e0e0e0;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>HealthAnalyser</h1>
+            <br>
+            <p class="subtitle">Analyze hospital records visually</p>
+        </header>
+
+        <main>
+            <br><br>
+            <section class="form-section">
+                <div class="form-box">
+                    <h2>Select Disease to Analyze</h2>
+                    <form method="post" enctype="multipart/form-data">
+                        <br>
+                        <br>
+                        <label for="disease">Choose a disease:</label>
+                        <select name="disease" id="disease" required>
+                            <option value="" disabled selected>Select a disease</option>
+                            <option value="Cholesterol" {% if disease == 'Cholesterol' %}selected{% endif %}>Cholesterol</option>
+                            <option value="BP" {% if disease == 'BP' %}selected{% endif %}>BP</option>
+                            <option value="Diabetes" {% if disease == 'Diabetes' %}selected{% endif %}>Diabetes</option>
+                            <option value="Anaemia" {% if disease == 'Anaemia' %}selected{% endif %}>Anaemia</option>
+                            <option value="Thyroid" {% if disease == 'Thyroid' %}selected{% endif %}>Thyroid</option>
+                        </select>
+                        <br><br>
+
+                        <label for="csv_file">Upload CSV file (optional):</label>
+                        <input type="file" id="csv_file" name="csv_file" accept=".csv" />
+                        <br><br>
+
+                        <button type="submit" class="btn-submit">Generate Graph</button>
+                    </form>
+                </div>
+            </section>
+
+            {% if graph %}
+            <section class="graph-section">
+                <br><br>
+                <h3>Graph for {{ disease }}</h3>                
+<img src="{{ url_for('static', filename=graph.split('static/')[1]) }}?v={{ config.version }}" alt="Graph for {{ disease }}" />
+            </section>
+            {% endif %}
+        </main>
+
+        <footer>
+            <p>© 2025 HealthAnalyser | Developed with Python using Flask, Matplotlib & Seaborn</p>
+        </footer>
+    </div>
+</body>
+</html>
